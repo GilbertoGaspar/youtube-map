@@ -1,12 +1,13 @@
-import { combineReducers } from 'redux'
-import { loadingBarReducer } from 'react-redux-loading-bar'
+import { combineReducers } from '@reduxjs/toolkit'
+import { loadingBar, error } from './ui'
 import location from './location'
 import videos from './videos'
 import selectedVideo from './selectedVideo'
 
 export default combineReducers({
-    loadingBar: loadingBarReducer,
-    location,
-    videos,
-    selectedVideo
- })
+  loadingBar,
+  error,
+  location,
+  videos,
+  selectedVideo,
+})
