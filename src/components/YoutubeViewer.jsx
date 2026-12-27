@@ -8,6 +8,7 @@ function YoutubeViewer() {
   const dispatch = useDispatch()
   const videos = useSelector((state) => state.videos)
   const selectedVideo = useSelector((state) => state.selectedVideo)
+  const location = useSelector((state) => state.location)
   const videoRef = useRef(null)
 
   const handleVideoSelected = (videoId) => {
@@ -18,10 +19,14 @@ function YoutubeViewer() {
   }
 
   return (
-    <div className="youtube-viewer">
+    <main className="youtube-viewer">
       <YoutubeVideo id={selectedVideo} videoRef={videoRef} />
-      <YoutubeSideBar videos={videos} selectHandler={handleVideoSelected} />
-    </div>
+      <YoutubeSideBar
+        videos={videos}
+        selectHandler={handleVideoSelected}
+        location={location}
+      />
+    </main>
   )
 }
 
